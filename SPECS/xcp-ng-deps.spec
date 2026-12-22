@@ -136,7 +136,10 @@ Requires: xcp-featured
 %ifnarch riscv64
 Requires: xcp-ng-pv-tools
 %endif
+# still Python 2 in 1.17.0
+%ifnarch riscv64
 Requires: xcp-ng-xapi-plugins
+%endif
 Requires: xcp-rrdd
 # only Recommends:'d by kexec-tools for now
 %ifnarch riscv64
