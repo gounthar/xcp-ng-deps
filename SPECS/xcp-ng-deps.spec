@@ -1,20 +1,29 @@
 Name:           xcp-ng-deps
 Version:        8.99
-Release:        2%{?dist}
+Release:        2.1%{?dist}
 Summary:        A meta package pulling all needed dependencies for XCP-ng
 # License covers this spec file
 License:        GPLv2
 URL:            https://xcp-ng.org
 
+# The riscv64 list differs, and ifarch never matches riscv64 in a noarch
+# package: rpm reads the spec again with noarch as the target.
+%ifnarch riscv64
 BuildArch:      noarch
+%endif
 
 # core distro in addition to Alma's @core
 # Requires: almalinux-repos
 Requires: bzip2
 Requires: cronie-noanacron
 # Requires: gdisk
+%ifarch riscv64
+Requires: grub2-efi-riscv64
+Requires: kernel-xcpng-riscv64
+%else
 Requires: grub2-efi
 Requires: kernel-xcpng
+%endif
 Requires: openssh-server
 Requires: rootfiles
 # Requires: rsyslog
@@ -32,26 +41,40 @@ Requires: hostname
 Requires: xcp-ng-config
 Requires: xcp-ng-release
 Requires: xcp-ng-release-config
+%ifarch riscv64
+Requires: xen-hypervisor
+%else
 Requires: xen-hypervisor-elf
+%endif
 
 # Additional niceties
 Requires: bash-completion
 Requires: cryptsetup
 Requires: file
+%ifnarch riscv64
 Requires: htop
 Requires: iftop
+%endif
 Requires: lsof
 Requires: man-db
 Requires: mdadm
+%ifnarch riscv64
 Requires: memtest86+
+%endif
 Requires: nano
+%ifarch riscv64
+Requires: nmap-ncat
+%else
 Requires: netcat
+%endif
 # Requires: net-snmp
 Requires: nvme-cli
 Requires: openssh-clients
 Requires: parted
 # Requires: rsync
+%ifnarch riscv64
 Requires: screen
+%endif
 Requires: strace
 # Requires: sudo
 Requires: systemtap-runtime
@@ -74,8 +97,10 @@ Requires: linux-firmware
 # Requires: vendor-drivers
 
 # linux-firmware Recommends the amd ucode but not the intel one
+%ifnarch riscv64
 Requires: amd-ucode-firmware
 Requires: microcode_ctl
+%endif
 
 # XAPI stack (many should instead be Req'd by other packages)
 Requires: xapi-core
@@ -84,30 +109,44 @@ Requires: blktap
 # XAPI chokes on nvidia GPUs without that package
 # Requires: gpumon
 Requires: guest-templates-json
+%ifarch riscv64
+Requires: guest-templates-json-data-riscv64
+%else
 Requires: guest-templates-json-data-linux
 Requires: guest-templates-json-data-other
 Requires: guest-templates-json-data-windows
+%endif
 # Requires: host-upgrade-plugin
 Requires: rrdd-plugins
 Requires: sm-cli
+%ifnarch riscv64
 Requires: varstored
 Requires: varstored-tools
+%endif
 Requires: vncterm
 # Requires: vncsnapshot
 # Requires: wsproxy
 Requires: xapi-nbd
 # Requires: xapi-storage-script
+%ifnarch riscv64
 Requires: xapi-tests
+%endif
 Requires: xcp-featured
 # Requires: xcp-ng-plymouth-theme
+%ifnarch riscv64
 Requires: xcp-ng-pv-tools
+%endif
 Requires: xcp-ng-xapi-plugins
 Requires: xcp-rrdd
 # only Recommends:'d by kexec-tools for now
+%ifnarch riscv64
 Requires: xen-crashdump-analyser
+%endif
 Requires: xenopsd-cli
 Requires: xenopsd-xc
+%ifnarch riscv64
 Requires: xenserver-status-report
+%endif
 # Requires: xha
 Requires: xo-lite
 Requires: xsconsole
@@ -122,8 +161,10 @@ Requires: samba-winbind-clients
 # XAPI stack add-ons
 Requires: irqbalance
 # Requires: kpatch
+%ifnarch riscv64
 Requires: kexec-tools
 Requires: vcputune
+%endif
 
 # Required in the installed host by host-installer
 Requires: dnf-plugins-core
@@ -174,6 +215,9 @@ fi
 %files
 
 %changelog
+* Tue Dec 22 2026 Bruno Verachten <gounthar@gmail.com> - 8.99-2.1
+- riscv64: own list, without what only exists for x86 or isn't built yet
+
 * Fri Dec 11 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99-2
 - Include amd-ucode-firmware and microcode_ctl
 - Include tar, hostname
