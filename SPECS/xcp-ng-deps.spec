@@ -18,7 +18,8 @@ Requires: bzip2
 Requires: cronie-noanacron
 # Requires: gdisk
 %ifarch riscv64
-Requires: grub2-efi-riscv64
+# No GRUB: the grub2-efi-riscv64 of Kitten needs an older grub2-common than
+# the one in its repo, and our hosts start Xen with xen-efi-loader or U-Boot.
 Requires: kernel-xcpng-riscv64
 %else
 Requires: grub2-efi
