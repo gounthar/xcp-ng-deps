@@ -1,6 +1,6 @@
 Name:           xcp-ng-deps
 Version:        8.99
-Release:        2.2%{?dist}
+Release:        2.3%{?dist}
 Summary:        A meta package pulling all needed dependencies for XCP-ng
 # License covers this spec file
 License:        GPLv2
@@ -22,6 +22,8 @@ Requires: cronie-noanacron
 # the one in its repo, and our hosts start Xen with xen-efi-loader or U-Boot.
 # Network, VM and console settings and helpers that have no other package.
 Requires: xcpng-riscv64-dom0
+# EFI program that starts Xen, and the tool that puts it on the EFI partition.
+Requires: xen-efi-loader
 Requires: kernel-xcpng-riscv64
 %else
 Requires: grub2-efi
@@ -221,6 +223,9 @@ fi
 %files
 
 %changelog
+* Wed Dec 23 2026 Bruno Verachten <gounthar@gmail.com> - 8.99-2.3
+- riscv64: require xen-efi-loader, it starts Xen in place of GRUB
+
 * Wed Dec 23 2026 Bruno Verachten <gounthar@gmail.com> - 8.99-2.2
 - riscv64: require xcpng-riscv64-dom0, an installed host needs its files
 
