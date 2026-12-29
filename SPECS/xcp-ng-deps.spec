@@ -1,6 +1,6 @@
 Name:           xcp-ng-deps
 Version:        8.99
-Release:        2.3%{?dist}
+Release:        2.4%{?dist}
 Summary:        A meta package pulling all needed dependencies for XCP-ng
 # License covers this spec file
 License:        GPLv2
@@ -152,9 +152,7 @@ Requires: xen-crashdump-analyser
 %endif
 Requires: xenopsd-cli
 Requires: xenopsd-xc
-%ifnarch riscv64
 Requires: xenserver-status-report
-%endif
 # Requires: xha
 Requires: xo-lite
 Requires: xsconsole
@@ -223,6 +221,9 @@ fi
 %files
 
 %changelog
+* Tue Dec 29 2026 Bruno Verachten <gounthar@gmail.com> - 8.99-2.4
+- riscv64: require xenserver-status-report too, it is built now
+
 * Wed Dec 23 2026 Bruno Verachten <gounthar@gmail.com> - 8.99-2.3
 - riscv64: require xen-efi-loader, it starts Xen in place of GRUB
 
